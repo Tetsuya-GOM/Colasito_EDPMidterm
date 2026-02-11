@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PF 302 Midterm - Event Driven Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="sidebar" class="sidebar">
+        <button id="close-btn" class="icon-btn">&times;</button>
+        <ul class="nav-links">
+            <li><a href="#hero">Hero</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#video-sec">Featured Video</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <button id="menu-btn" class="icon-btn">☰</button>
+        <button id="theme-toggle">🌙 Dark Mode</button>
+    </header>
+
+    <main>
+        <section id="hero" class="parallax-container">
+            <div class="parallax-bg"></div>
+            <h1 class="parallax-text">Creative Portfolio</h1>
+        </section>
+
+        <section id="about" class="reveal">
+            <h2>About</h2>
+            <p>Mastering Event-Driven Programming concepts.</p>
+        </section>
+
+        <section id="projects" class="reveal">
+            <h2>Projects</h2>
+            <div class="project-grid">
+                <div class="card" data-preview="A React-based Task Manager.">Project Alpha</div>
+                <div class="card" data-preview="An E-commerce Landing Page.">Project Beta</div>
+                <div class="card" data-preview="A real-time Chat Application.">Project Gamma</div>
+            </div>
+            <div id="preview-text">Hover over a project to see details</div>
+        </section>
+
+        <section id="video-sec" class="reveal">
+            <h2>Featured Video</h2>
+            <div class="video-container">
+                <video id="main-video" width="80%" muted loop controls>
+                    <source src="myvideo.mp4" type="video/mp4">
+                </video>
+            </div>
+        </section>
+
+        <section id="skills" class="reveal">
+            <h2>Skills</h2>
+            <p>HTML5, CSS3, JavaScript (ES6+), UI Design</p>
+        </section>
+
+        <section id="contact" class="reveal">
+            <h2>Contact</h2>
+            <p>Email: student@university.edu</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

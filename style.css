@@ -1,0 +1,176 @@
+/* --- Variables & Core Styles --- */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --accent-color: #3b82f6;
+    --sidebar-bg: #111827; /* Dark sidebar */
+    --card-bg: #f3f4f6;
+}
+
+body.dark-mode {
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+    --accent-color: #60a5fa;
+    --card-bg: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.3s ease;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- Header & Buttons --- */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 900;
+}
+
+.icon-btn, #theme-toggle {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1001;
+}
+
+/* --- Smart Sidebar --- */
+.sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    width: 280px;
+    height: 100%;
+    background-color: var(--sidebar-bg);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    padding: 80px 20px;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+}
+
+.sidebar.open {
+    transform: translateX(280px);
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin: 20px 0;
+}
+
+/* White Nav Links */
+.sidebar ul li a {
+    color: #ffffff !important; /* Ensures links are white */
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    display: block;
+}
+
+.sidebar ul li a:hover {
+    color: var(--accent-color) !important;
+    transform: translateX(10px);
+}
+
+#close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    color: white;
+    font-size: 2rem;
+    border: none;
+    cursor: pointer;
+}
+
+/* --- Hero & Parallax --- */
+.parallax-container {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+    z-index: -1;
+}
+
+.parallax-text {
+    font-size: 4rem;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+/* --- Sections & Reveal Animation --- */
+section {
+    padding: 100px 10%;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Project Cards (Mouse Events) --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+#preview-text {
+    margin-top: 30px;
+    font-weight: bold;
+    color: var(--accent-color);
+    min-height: 24px;
+}
